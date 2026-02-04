@@ -1,0 +1,176 @@
+﻿@model HRMS.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Create New Account - HRMS";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .auth-container {
+            max-width: 480px;
+            margin: 60px auto;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .logo h2 {
+            color: #0d6efd;
+            font-weight: 700;
+            margin: 0;
+        }
+        .logo small {
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+        .btn-primary {
+            background-color: #0d6efd;
+            border: none;
+            padding: 12px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+        }
+        .form-label {
+            font-weight: 500;
+            color: #333;
+        }
+        .required::after {
+            content: " *";
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="auth-container">
+
+            <div class="logo">
+                <h2>HRMS</h2>
+                <small>Modern HR Workplace</small>
+            </div>
+
+            <h4 class="text-center mb-4">Create New Account</h4>
+            <p class="text-center text-muted mb-4">
+                Let's register and connect with your co-workers to get things done together and faster.
+            </p>
+
+            <form asp-action="Register" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="FirstName" class="form-label required"></label>
+                    <input asp-for="FirstName" class="form-control" placeholder="First Name" required />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="LastName" class="form-label required"></label>
+                    <input asp-for="LastName" class="form-control" placeholder="Last Name" required />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label required"></label>
+                    <input asp-for="Email" class="form-control" placeholder="Email Address" required />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label required"></label>
+                    <input asp-for="Password" class="form-control" type="password" required />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label required"></label>
+                    <input asp-for="ConfirmPassword" class="form-control" type="password" required />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CompanyName" class="form-label required"></label>
+                    <input asp-for="CompanyName" class="form-control" placeholder="Company Name" required />
+                    <span asp-validation-for="CompanyName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label required"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">+91</span>
+                        <input asp-for="PhoneNumber" class="form-control" placeholder="Phone Number" required />
+                    </div>
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="EmployeeCount" class="form-label required"></label>
+                    <select asp-for="EmployeeCount" class="form-select" required>
+                        <option value="">Select Employee Count</option>
+                        <option>1-5</option>
+                        <option>6-10</option>
+                        <option>11-50</option>
+                        <option>51-200</option>
+                        <option>201-500</option>
+                        <option>500+</option>
+                    </select>
+                    <span asp-validation-for="EmployeeCount" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Industry" class="form-label required"></label>
+                    <select asp-for="Industry" class="form-select" required>
+                        <option value="">Select Industry</option>
+                        <option>IT & Software</option>
+                        <option>Manufacturing</option>
+                        <option>Retail</option>
+                        <option>Healthcare</option>
+                        <option>Education</option>
+                        <option>Others</option>
+                    </select>
+                    <span asp-validation-for="Industry" class="text-danger"></span>
+                </div>
+                
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="agreeTerms" required />
+                    <label class="form-check-label" for="agreeTerms">
+                        I agree with <a href="#" target="_blank">Terms & Conditions</a> and <a href="#" target="_blank">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+            </form>
+
+            <div class="text-center mt-4">
+                <p>Already have an account? <a asp-action="Login" class="text-primary">Sign In</a></p>
+            </div>
+
+            <div class="text-center mt-5 text-muted small">
+                Copyright © 2025-@(DateTime.Now.Year) HRMS Company. All rights reserved.
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+</body>
+</html>

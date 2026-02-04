@@ -1,0 +1,268 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex flex-column flex-md-row">
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar bg-white border-end vh-100 position-fixed" style="width: 250px; overflow-y: auto;">
+        <div class="p-3 border-bottom">
+            <h4 class="text-primary mb-0"><i class="bi bi-building-fill-gear me-2"></i>HRMS</h4>
+            <small class="text-muted">Modern HR Workplace</small>
+        </div>
+        <div class="list-group list-group-flush mt-3">
+            <a href="#" class="list-group-item list-group-item-action active border-0 py-3 px-4">
+                <i class="bi bi-grid-1x2-fill me-3 fs-5"></i> Dashboard
+            </a>
+            <a href="#" class="list-group-item list-group-item-action border-0 py-3 px-4">
+                <i class="bi bi-person-circle me-3 fs-5"></i> My Profile
+            </a>
+            <a href="#" class="list-group-item list-group-item-action border-0 py-3 px-4">
+                <i class="bi bi-envelope-fill me-3 fs-5"></i> Inbox
+            </a>
+            <a href="#" class="list-group-item list-group-item-action border-0 py-3 px-4">
+                <i class="bi bi-people-fill me-3 fs-5"></i> Employee
+            </a>
+            <a href="#" class="list-group-item list-group-item-action border-0 py-3 px-4">
+                <i class="bi bi-calendar-check-fill me-3 fs-5"></i> Attendance
+            </a>
+            <a href="#" class="list-group-item list-group-item-action border-0 py-3 px-4">
+                <i class="bi bi-door-open-fill me-3 fs-5"></i> Leave
+            </a>
+            <a href="#" class="list-group-item list-group-item-action border-0 py-3 px-4">
+                <i class="bi bi-clock-history me-3 fs-5"></i> Overtime
+            </a>
+            <a href="#" class="list-group-item list-group-item-action border-0 py-3 px-4">
+                <i class="bi bi-question-circle-fill me-3 fs-5"></i> Help Desk
+            </a>
+            <a href="#" class="list-group-item list-group-item-action border-0 py-3 px-4">
+                <i class="bi bi-chat-dots-fill me-3 fs-5"></i> Social
+            </a>
+        </div>
+    </div>
+
+    <div class="container-fluid px-4 pt-4" style="margin-left: 250px;">
+        <!-- Dashboard Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+            <div>
+                <h3 class="fw-bold mb-1 text-dark">Dashboard</h3>
+                <small class="text-muted">Welcome back, Swastik Awaze</small>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <!-- Search -->
+                <div class="input-group input-group-sm" style="width: 280px;">
+                    <input type="text" class="form-control rounded-pill ps-4" placeholder="Search menu or reports..." />
+                    <span class="input-group-text bg-white border-0 rounded-pill position-absolute end-0 top-50 translate-middle-y pe-3">
+                        <i class="bi bi-search text-muted"></i>
+                    </span>
+                </div>
+
+                <!-- Notification Bell -->
+                <button class="btn btn-danger btn-sm rounded-circle position-relative p-2" title="Notifications">
+                    <i class="bi bi-bell fs-5"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-white text-danger border border-danger p-1">3</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- LEFT-MAIN CONTENT (Notice, Timelogs, Calendar, Reminders) -->
+            <div class="col-lg-8">
+                <!-- Notice Board -->
+                <div class="card shadow border-0 mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-bell-fill me-2"></i> Notice Board (0)</h5>
+                    </div>
+                    <div class="card-body text-center py-5 bg-light">
+                        <img src="https://img.icons8.com/3d-fluency/120/empty-box.png" alt="No notices" class="mb-4 opacity-75" width="120" />
+                        <h6 class="text-muted mb-1">No Notices Found</h6>
+                        <small class="text-muted">Stay updated with company announcements</small>
+                    </div>
+                </div>
+
+                <!-- Timelogs Chart -->
+                <div class="card shadow border-0 mb-4">
+                    <div class="card-header bg-white border-bottom d-flex align-items-center">
+                        <i class="bi bi-graph-up me-2 text-success fs-4"></i>
+                        <h5 class="mb-0">My Timelogs - January 2026</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div style="height: 220px;">
+                            <canvas id="timelogChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Calendar + Reminders -->
+                <div class="row g-4">
+                    <!-- Calendar -->
+                    <div class="col-md-6">
+                        <div class="card shadow border-0 h-100">
+                            <div class="card-header bg-info text-white d-flex align-items-center">
+                                <i class="bi bi-calendar-event me-2 fs-4"></i>
+                                <h5 class="mb-0">Attendance Calendar</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="text-center fw-bold mb-3">January 2026</div>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-sm text-center m-0 attendance-table">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Sun</th>
+                                                <th>Mon</th>
+                                                <th>Tue</th>
+                                                <th>Wed</th>
+                                                <th>Thu</th>
+                                                <th>Fri</th>
+                                                <th>Sat</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td>1</td>
+                                                <td class="bg-success bg-opacity-25">2 •</td>
+                                                <td class="bg-success bg-opacity-25">3 •</td>
+                                                <td class="bg-success bg-opacity-25">4 •</td>
+                                            </tr>
+                                            <!-- Add more rows dynamically in real implementation -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reminders (Early out + Late arrivals) -->
+                    <div class="col-md-6 d-flex flex-column gap-4">
+                        <div class="card shadow border-0 flex-grow-1">
+                            <div class="card-header bg-warning text-dark d-flex align-items-center">
+                                <i class="bi bi-clock-history me-2 fs-4"></i>
+                                <h5 class="mb-0">Early Out Reminders (0)</h5>
+                            </div>
+                            <div class="card-body text-center d-flex align-items-center justify-content-center">
+                                <p class="text-muted mb-0 fs-5">No early outs this month</p>
+                            </div>
+                        </div>
+
+                        <div class="card shadow border-0 flex-grow-1">
+                            <div class="card-header bg-danger text-white d-flex align-items-center">
+                                <i class="bi bi-exclamation-triangle me-2 fs-4"></i>
+                                <h5 class="mb-0">Late Arrivals (0)</h5>
+                            </div>
+                            <div class="card-body text-center d-flex align-items-center justify-content-center">
+                                <p class="text-muted mb-0 fs-5">No late arrivals this month</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR (sticky) -->
+            <div class="col-lg-4">
+                <div class="position-sticky" style="top: 80px;">
+                    <!-- User Profile -->
+                    <div class="card shadow border-0 mb-4 text-center">
+                        <div class="card-body pt-4 pb-4">
+                            <img src="https://via.placeholder.com/110?text=SA" class="rounded-circle mb-3 border border-4 border-primary shadow" alt="Profile" style="width:110px;height:110px;object-fit:cover;" />
+                            <h5 class="mb-1 fw-bold">Swastik Awaze</h5>
+                            <p class="text-muted mb-2">Software Developer</p>
+                            <span class="badge bg-success px-3 py-2">Active</span>
+                        </div>
+                    </div>
+
+                    <!-- My Timing -->
+                    <div class="card shadow border-0 mb-4">
+                        <div class="card-header bg-primary text-white d-flex align-items-center">
+                            <i class="bi bi-stopwatch me-2 fs-4"></i>
+                            <h5 class="mb-0">My Timing</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="text-muted">Current Time</span>
+                                <strong class="fs-5">07:20:31</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-muted">Break Time</span>
+                                <strong class="fs-5 text-warning">00:00:00</strong>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-warning btn-lg fw-bold shadow-sm">TAKE BREAK</button>
+                                <button class="btn btn-outline-danger btn-lg fw-bold">CLOCK OUT</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Attendance Summary -->
+                    <div class="card shadow border-0">
+                        <div class="card-header bg-light d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill me-2 text-success fs-4"></i>
+                            <h5 class="mb-0">My Attendance</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="list-group list-group-flush">
+                                <div class="list-group-item d-flex justify-content-between align-items-center py-2">
+                                    <span>Present</span>
+                                    <strong class="text-success fs-5">21</strong>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center py-2">
+                                    <span>Absent</span>
+                                    <strong class="text-danger fs-5">0</strong>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center py-2">
+                                    <span>Late In</span>
+                                    <strong class="text-warning fs-5">0</strong>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center py-2">
+                                    <span>Early Out</span>
+                                    <strong class="fs-5">0</strong>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center py-2">
+                                    <span>Penalty</span>
+                                    <strong class="text-danger fs-5">0</strong>
+                                </div>
+                            </div>
+
+                            <hr class="my-3" />
+
+                            <div class="text-center">
+                                <small class="text-muted d-block mb-1">Last Clock-In</small>
+                                <strong class="fs-5">09:55 AM</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Timelogs Chart (simple bar example - customize with real data)
+        const ctx = document.getElementById('timelogChart')?.getContext('2d');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['1', '3', '5', '7', '9', '11', '13', '15', '17', '19', '21', '23', '25', '27', '29', '31'],
+                    datasets: [{
+                        label: 'Worked Hours',
+                        data: [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7],
+                        backgroundColor: 'rgba(40, 167, 69, 0.7)',
+                        borderColor: 'rgba(40, 167, 69, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: { y: { beginAtZero: true, max: 12 } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+    </script>
+}
